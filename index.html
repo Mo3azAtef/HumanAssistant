@@ -1,0 +1,1887 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مساعد ذوي الهمم - أنت الأقوي</title>
+    <script src="https://code.responsivevoice.org/responsivevoice.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Tajawal', Arial, sans-serif;
+        }
+        
+        body {
+            background: radial-gradient(circle at center, #0c0525, #1d0c3d, #2d0e55);
+            color: #fff;
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            overflow-x: hidden;
+            position: relative;
+        }
+        
+        .magic-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+        
+        .magic-particle {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            box-shadow: 0 0 20px rgba(126, 87, 194, 0.5);
+            animation: float 15s infinite linear;
+        }
+        
+        @keyframes float {
+            0% { transform: translateY(0) translateX(0) rotate(0deg); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(-100vh) translateX(100px) rotate(360deg); opacity: 0; }
+        }
+        
+        .container {
+            max-width: 1000px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 25px;
+            box-shadow: 
+                0 15px 35px rgba(0, 0, 0, 0.5),
+                0 0 30px rgba(138, 43, 226, 0.3),
+                inset 0 0 15px rgba(255, 255, 255, 0.1);
+            padding: 30px;
+            margin-top: 20px;
+            overflow: hidden;
+            position: relative;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+            z-index: 10;
+        }
+        
+        .container:hover {
+            transform: translateY(-5px);
+            box-shadow: 
+                0 20px 40px rgba(0, 0, 0, 0.6),
+                0 0 40px rgba(138, 43, 226, 0.4),
+                inset 0 0 20px rgba(255, 255, 255, 0.15);
+        }
+        
+        .logo {
+            font-size: 56px;
+            text-align: center;
+            margin-bottom: 20px;
+            text-shadow: 0 0 25px rgba(173, 127, 255, 0.8);
+            animation: pulseLogo 3s infinite;
+            background: linear-gradient(135deg, #a166ff, #ff7e5f);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            padding: 15px;
+            border-radius: 50%;
+            display: inline-block;
+            transform: rotate(0deg);
+            transition: transform 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        
+        .logo:hover {
+            transform: rotate(360deg);
+        }
+        
+        @keyframes pulseLogo {
+            0% { text-shadow: 0 0 15px rgba(173, 127, 255, 0.6); }
+            50% { text-shadow: 0 0 35px rgba(173, 127, 255, 0.9); }
+            100% { text-shadow: 0 0 15px rgba(173, 127, 255, 0.6); }
+        }
+        
+        h1 {
+            background: linear-gradient(to right, #8a2be2, #ff7e5f);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 38px;
+            padding: 10px;
+            border-radius: 15px;
+            position: relative;
+            font-weight: 800;
+            letter-spacing: 1px;
+            text-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        h1::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 200px;
+            height: 4px;
+            background: linear-gradient(to right, #8a2be2, #ff7e5f);
+            border-radius: 10px;
+            box-shadow: 0 0 15px rgba(138, 43, 226, 0.6);
+        }
+        
+        .tabs {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            padding: 10px;
+            gap: 10px;
+            box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.3);
+        }
+        
+        .tab {
+            padding: 18px 35px;
+            cursor: pointer;
+            background: rgba(138, 43, 226, 0.2);
+            border-radius: 15px;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            font-weight: 600;
+            min-width: 200px;
+            text-align: center;
+            font-size: 20px;
+            border: 2px solid transparent;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .tab::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(138, 43, 226, 0.4), rgba(255, 126, 95, 0.4));
+            z-index: -1;
+            transform: translateX(-100%);
+            transition: transform 0.5s ease;
+        }
+        
+        .tab:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(138, 43, 226, 0.4);
+            border-color: rgba(255, 255, 255, 0.3);
+        }
+        
+        .tab:hover::before {
+            transform: translateX(0);
+        }
+        
+        .tab.active {
+            background: linear-gradient(135deg, #8a2be2, #ff7e5f);
+            font-weight: bold;
+            box-shadow: 0 0 20px rgba(138, 43, 226, 0.6);
+            border: 2px solid rgba(255, 255, 255, 0.5);
+            transform: scale(1.05);
+        }
+        
+        .tab.active::before {
+            display: none;
+        }
+        
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.8s ease;
+            padding: 25px;
+            border-radius: 20px;
+            background: rgba(0, 0, 0, 0.2);
+            margin-top: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: inset 0 0 15px rgba(0, 0, 0, 0.3);
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        .btn-group {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            margin: 30px 0;
+        }
+        
+        button {
+            background: linear-gradient(135deg, #8a2be2, #ff7e5f);
+            color: white;
+            border: none;
+            padding: 18px 35px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 20px;
+            font-weight: bold;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+        
+        button::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.2), transparent);
+            z-index: -1;
+            transform: translateX(-100%);
+            transition: transform 0.6s ease;
+        }
+        
+        button:hover {
+            transform: translateY(-7px) scale(1.05);
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.6);
+        }
+        
+        button:hover::before {
+            transform: translateX(0);
+        }
+        
+        button:active {
+            transform: translateY(0) scale(1);
+        }
+        
+        button:disabled {
+            background: linear-gradient(135deg, #95a5a6, #7f8c8d);
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+        
+        button:disabled:hover::before {
+            transform: translateX(-100%);
+        }
+        
+        .status {
+            margin: 25px 0;
+            font-weight: bold;
+            font-size: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            text-align: center;
+            min-height: 50px;
+            padding: 15px;
+            border-radius: 15px;
+            background: rgba(0, 0, 0, 0.2);
+            border: 1px solid rgba(255, 126, 95, 0.3);
+            box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.2);
+            backdrop-filter: blur(5px);
+        }
+        
+        .pulse {
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: #ff7e5f;
+            animation: pulse 1.5s infinite;
+            box-shadow: 0 0 10px #ff7e5f;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); opacity: 1; box-shadow: 0 0 0 0 rgba(255, 126, 95, 0.7); }
+            70% { transform: scale(1.5); opacity: 0.7; box-shadow: 0 0 0 10px rgba(255, 126, 95, 0); }
+            100% { transform: scale(1); opacity: 1; box-shadow: 0 0 0 0 rgba(255, 126, 95, 0); }
+        }
+        
+        #outputText, #aiChatContainer, #visionOutput {
+            min-height: 350px;
+            border: 2px solid rgba(138, 43, 226, 0.3);
+            border-radius: 20px;
+            padding: 30px;
+            margin: 25px 0;
+            background: rgba(0, 0, 0, 0.2);
+            overflow-y: auto;
+            max-height: 500px;
+            font-size: 20px;
+            line-height: 1.8;
+            box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.4);
+            backdrop-filter: blur(5px);
+            transition: border-color 0.4s ease;
+        }
+        
+        #outputText:hover, #aiChatContainer:hover, #visionOutput:hover {
+            border-color: rgba(138, 43, 226, 0.6);
+        }
+        
+        .ai-message {
+            margin: 25px 0;
+            padding: 25px;
+            border-radius: 25px;
+            max-width: 85%;
+            word-wrap: break-word;
+            position: relative;
+            animation: fadeIn 0.6s ease;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(5px);
+            transition: transform 0.3s ease;
+        }
+        
+        .ai-message:hover {
+            transform: translateY(-5px);
+        }
+        
+        .user-message {
+            background: linear-gradient(135deg, rgba(52, 152, 219, 0.3), rgba(44, 62, 80, 0.3));
+            margin-left: auto;
+            border-bottom-right-radius: 5px;
+            border-left: 4px solid #3498db;
+        }
+        
+        .assistant-message {
+            background: linear-gradient(135deg, rgba(44, 62, 80, 0.3), rgba(74, 100, 145, 0.3));
+            margin-right: auto;
+            border-bottom-left-radius: 5px;
+            border-right: 4px solid #8a2be2;
+        }
+        
+        .ai-message-header {
+            font-weight: bold;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 22px;
+            color: #ff7e5f;
+        }
+        
+        .input-container {
+            display: flex;
+            margin: 30px 0;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 50px;
+            padding: 5px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            transition: all 0.4s ease;
+        }
+        
+        .input-container:focus-within {
+            box-shadow: 0 0 0 3px rgba(138, 43, 226, 0.5);
+            border-color: rgba(138, 43, 226, 0.5);
+        }
+        
+        #voiceInput, #aiInput {
+            flex: 1;
+            padding: 18px 25px;
+            border: none;
+            border-radius: 50px;
+            background: transparent;
+            color: white;
+            font-size: 19px;
+            outline: none;
+        }
+        
+        #voiceSendBtn, #aiSendBtn {
+            background: linear-gradient(135deg, #8a2be2, #ff7e5f);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            padding: 0 40px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 19px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.4);
+            transition: all 0.3s ease;
+        }
+        
+        #voiceSendBtn:hover, #aiSendBtn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 20px rgba(138, 43, 226, 0.6);
+        }
+        
+        .ai-controls {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin: 25px 0;
+            flex-wrap: wrap;
+        }
+        
+        .voice-toggle {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 16px 35px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: 2px solid transparent;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .voice-toggle.active {
+            background: linear-gradient(135deg, rgba(52, 152, 219, 0.3), rgba(44, 62, 80, 0.3));
+            border: 2px solid #3498db;
+            box-shadow: 0 0 15px rgba(52, 152, 219, 0.4);
+        }
+        
+        .voice-toggle:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-5px);
+        }
+        
+        .voice-commands {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            padding: 25px;
+            margin: 30px 0;
+            text-align: right;
+            border: 1px solid rgba(255, 126, 95, 0.2);
+            backdrop-filter: blur(5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+        }
+        
+        .voice-commands h3 {
+            background: linear-gradient(to right, #8a2be2, #ff7e5f);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 20px;
+            font-size: 26px;
+            text-align: center;
+            text-shadow: 0 0 10px rgba(255, 126, 95, 0.3);
+            font-weight: 700;
+        }
+        
+        .commands-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            text-align: right;
+        }
+        
+        .command-item {
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 15px;
+            font-size: 18px;
+            border: 1px solid rgba(138, 43, 226, 0.3);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            backdrop-filter: blur(5px);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .command-item::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(138, 43, 226, 0.2), transparent);
+            z-index: -1;
+            transform: translateX(-100%);
+            transition: transform 0.5s ease;
+        }
+        
+        .command-item:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 10px 25px rgba(138, 43, 226, 0.3);
+            border: 1px solid rgba(138, 43, 226, 0.6);
+        }
+        
+        .command-item:hover::before {
+            transform: translateX(0);
+        }
+        
+        .toast {
+            position: fixed;
+            top: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: linear-gradient(135deg, #8a2be2, #ff7e5f);
+            color: white;
+            padding: 20px 40px;
+            border-radius: 15px;
+            z-index: 1000;
+            display: none;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+            font-size: 20px;
+            font-weight: bold;
+            animation: slideIn 0.5s ease;
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        @keyframes slideIn {
+            from { top: -100px; opacity: 0; }
+            to { top: 40px; opacity: 1; }
+        }
+        
+        .reading-highlight {
+            animation: highlight 3s ease;
+            outline: 3px solid #f39c12;
+            border-radius: 5px;
+            box-shadow: 0 0 15px rgba(243, 156, 18, 0.5);
+        }
+        
+        @keyframes highlight {
+            0% { background-color: rgba(243, 156, 18, 0.3); }
+            100% { background-color: transparent; }
+        }
+        
+        .model-info {
+            text-align: center;
+            margin-top: 20px;
+            color: #d0d0d0;
+            font-size: 18px;
+            padding: 15px;
+            border-radius: 15px;
+            background: rgba(0, 0, 0, 0.2);
+            border: 1px solid rgba(255, 126, 95, 0.2);
+            backdrop-filter: blur(5px);
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 15px;
+            }
+            
+            .tabs {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .tab {
+                width: 100%;
+                margin: 8px 0;
+                text-align: center;
+            }
+            
+            .input-container {
+                flex-direction: column;
+                gap: 15px;
+                background: transparent;
+            }
+            
+            #voiceSendBtn, #aiSendBtn {
+                margin-left: 0;
+                padding: 16px;
+                width: 100%;
+            }
+            
+            .commands-list {
+                grid-template-columns: 1fr;
+            }
+            
+            .logo {
+                font-size: 40px;
+            }
+            
+            h1 {
+                font-size: 28px;
+            }
+        }
+        
+        .auto-copy-indicator {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: rgba(46, 204, 113, 0.8);
+            color: white;
+            padding: 8px 15px;
+            border-radius: 10px;
+            font-size: 14px;
+            display: none;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+        }
+        
+        .vision-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 25px;
+        }
+        
+        .image-preview-container {
+            width: 100%;
+            max-width: 650px;
+            height: 350px;
+            border: 3px dashed rgba(138, 43, 226, 0.5);
+            border-radius: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            background: rgba(255, 255, 255, 0.05);
+            position: relative;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+            transition: all 0.4s ease;
+        }
+        
+        .image-preview-container:hover {
+            border: 3px dashed rgba(138, 43, 226, 0.8);
+            box-shadow: 0 0 25px rgba(138, 43, 226, 0.4);
+        }
+        
+        .image-preview-container img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+            border-radius: 15px;
+        }
+        
+        .image-preview-container .placeholder {
+            text-align: center;
+            color: #aaa;
+            padding: 25px;
+            font-size: 20px;
+        }
+        
+        .vision-actions {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin: 20px 0;
+        }
+        
+        .vision-description {
+            width: 100%;
+            background: rgba(0, 0, 0, 0.2);
+            padding: 30px;
+            border-radius: 20px;
+            margin-top: 25px;
+            font-size: 19px;
+            line-height: 1.7;
+            border: 1px solid rgba(255, 126, 95, 0.2);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(5px);
+        }
+        
+        .loading-spinner {
+            display: none;
+            width: 60px;
+            height: 60px;
+            border: 6px solid rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            border-top: 6px solid #8a2be2;
+            animation: spin 1s linear infinite;
+            margin: 30px auto;
+            box-shadow: 0 0 15px rgba(138, 43, 226, 0.5);
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .vision-description-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+            color: #ff7e5f;
+            font-size: 26px;
+            font-weight: bold;
+            padding-bottom: 15px;
+            border-bottom: 2px solid rgba(255, 126, 95, 0.3);
+        }
+        
+        .auto-read-toggle {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 14px 30px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            margin-top: 15px;
+            border: 2px solid transparent;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .auto-read-toggle.active {
+            background: linear-gradient(135deg, rgba(52, 152, 219, 0.3), rgba(44, 62, 80, 0.3));
+            border: 2px solid #3498db;
+        }
+        
+        .auto-read-toggle:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-5px);
+        }
+        
+        .accessibility-header {
+            text-align: center;
+            background: linear-gradient(to right, #8a2be2, #ff7e5f);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-size: 32px;
+            margin: 20px 0;
+            font-weight: 800;
+            position: relative;
+        }
+        
+        .accessibility-header::after {
+            content: "";
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 250px;
+            height: 4px;
+            background: linear-gradient(to right, #8a2be2, #ff7e5f);
+            border-radius: 10px;
+        }
+        
+        .floating-icon {
+            position: absolute;
+            font-size: 40px;
+            animation: floatIcon 8s infinite ease-in-out;
+            opacity: 0.2;
+            z-index: 0;
+        }
+        
+        @keyframes floatIcon {
+            0% { transform: translate(0, 0) rotate(0deg); }
+            25% { transform: translate(100px, -50px) rotate(90deg); }
+            50% { transform: translate(0, -100px) rotate(180deg); }
+            75% { transform: translate(-100px, -50px) rotate(270deg); }
+            100% { transform: translate(0, 0) rotate(360deg); }
+        }
+
+        .offline-warning {
+            background: linear-gradient(135deg, #e74c3c, #c0392b);
+            color: white;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 15px 0;
+            text-align: center;
+            display: none;
+        }
+        
+        .developer-credit {
+            text-align: center;
+            margin-top: 30px;
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 18px;
+            padding: 15px;
+            border-radius: 15px;
+            background: rgba(0, 0, 0, 0.2);
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(138, 43, 226, 0.2);
+            max-width: 1000px;
+            width: 100%;
+        }
+        
+        .developer-credit strong {
+            color: #ff7e5f;
+            font-weight: 700;
+        }
+    </style>
+</head>
+<body>
+    <div class="magic-bg" id="magicBg"></div>
+    
+    <div class="floating-icon" style="top: 10%; left: 10%;">🧠</div>
+    <div class="floating-icon" style="top: 20%; right: 15%;">👁️</div>
+    <div class="floating-icon" style="bottom: 30%; left: 20%;">🔊</div>
+    <div class="floating-icon" style="bottom: 20%; right: 25%;">🌟</div>
+    
+    <div class="container">
+        <div class="offline-warning" id="offlineWarning">
+            <i class="fas fa-wifi"></i> أنت غير متصل بالإنترنت. بعض الميزات قد لا تعمل.
+        </div>
+        
+        <h1>مساعد ذوي الهمم - رفيقك في حياتك</h1>
+        
+        <div class="tabs">
+            <div class="tab active" data-tab="voiceTab">
+                <i class="fas fa-microphone-alt"></i> تحويل الصوت
+            </div>
+            <div class="tab" data-tab="aiTab">
+                <i class="fas fa-robot"></i> المساعد الذكي
+            </div>
+            <div class="tab" data-tab="visionTab">
+                <i class="fas fa-eye"></i> المساعد البصري
+            </div>
+        </div>
+        
+        <!-- قسم تحويل الصوت -->
+        <div id="voiceTab" class="tab-content active">
+            <div class="btn-group">
+                <button id="startBtn">
+                    <i class="fas fa-microphone-alt"></i> بدء التسجيل
+                </button>
+                <button id="stopBtn" disabled>
+                    <i class="fas fa-stop-circle"></i> إيقاف التسجيل
+                </button>
+                <button id="readTextBtn">
+                    <i class="fas fa-volume-up"></i> قراءة النص
+                </button>
+                <button id="readScreenBtn">
+                    <i class="fas fa-desktop"></i> قراءة الصفحة
+                </button>
+                <button id="copyBtn">
+                    <i class="fas fa-copy"></i> نسخ النص
+                </button>
+            </div>
+            
+            <div class="status">
+                <span id="statusText">جاهز للبدء - اضغط على زر التسجيل لبدء التحويل</span>
+                <span id="statusIndicator"></span>
+            </div>
+            
+            <div id="outputText">
+                <div class="auto-copy-indicator">تم النسخ تلقائياً!</div>
+            </div>
+            
+            <div class="input-container">
+                <input type="text" id="voiceInput" placeholder="يمكنك تعديل النص هنا..." autocomplete="off">
+                <button id="voiceSendBtn">
+                    <i class="fas fa-sync-alt"></i> تحديث النص
+                </button>
+            </div>
+            
+            <div class="model-info">
+                <i class="fas fa-brain"></i> يعمل بنظام تحويل صوت عالي الدقة - يدعم اللغة العربية بشكل كامل
+            </div>
+        </div>
+        
+        <!-- قسم المساعد الذكي -->
+        <div id="aiTab" class="tab-content">
+            <div class="btn-group">
+                <button id="startAiBtn">
+                    <i class="fas fa-microphone-alt"></i> التحدث إلى المساعد
+                </button>
+                <button id="stopAiBtn" disabled>
+                    <i class="fas fa-stop-circle"></i> إيقاف التسجيل
+                </button>
+                <button id="clearAiBtn">
+                    <i class="fas fa-trash-alt"></i> مسح المحادثة
+                </button>
+            </div>
+            
+            <div class="status">
+                <span id="aiStatusText">جاهز للاستخدام - قل "مرحباً" لبدء المحادثة</span>
+                <span id="aiStatusIndicator"></span>
+            </div>
+            
+            <div id="aiChatContainer">
+                <div class="ai-message assistant-message">
+                    <div class="ai-message-header">
+                        <i class="fas fa-robot"></i> المساعد الذكي
+                    </div>
+                    <div>مرحباً! أنا مساعدك الذكي المتكامل. لقد تم تفعيل الميكروفون تلقائياً عند دخولك لهذا القسم. يمكنك التحدث معي الآن مباشرةً! سأجيبك بالصوت تلقائياً!</div>
+                </div>
+            </div>
+            
+            <div class="input-container">
+                <input type="text" id="aiInput" placeholder="اكتب رسالتك هنا..." autocomplete="off">
+                <button id="aiSendBtn">
+                    <i class="fas fa-paper-plane"></i> إرسال الرسالة
+                </button>
+            </div>
+            
+            <div class="ai-controls">
+                <div class="voice-toggle active" id="voiceToggle">
+                    <div class="mic-icon">🔊</div>
+                    <span>الردود الصوتية مفعلة</span>
+                </div>
+            </div>
+            
+            <div class="voice-commands">
+                <h3><i class="fas fa-lightbulb"></i> أوامر صوتية مفيدة:</h3>
+                <div class="commands-list">
+                    <div class="command-item"><i class="fas fa-cloud-sun"></i> "أخبرني عن الطقس"</div>
+                    <div class="command-item"><i class="fas fa-newspaper"></i> "ما هي الأخبار اليوم؟"</div>
+                    <div class="command-item"><i class="fas fa-calculator"></i> "احسب 15% من 200"</div>
+                    <div class="command-item"><i class="fas fa-smile"></i> "كيف حالك اليوم؟"</div>
+                    <div class="command-item"><i class="fas fa-brain"></i> "ما هو الذكاء الاصطناعي؟"</div>
+                    <div class="command-item"><i class="fas fa-book"></i> "اقترح علي كتاباً"</div>
+                </div>
+            </div>
+            
+            <div class="model-info">
+                <i class="fas fa-microchip"></i> يعمل بنموذج ذكي متقدم مع دعم الصوت التلقائي
+            </div>
+        </div>
+        
+        <!-- قسم المساعد البصري الجديد -->
+        <div id="visionTab" class="tab-content">
+            <div class="vision-container">
+                <h2 class="accessibility-header">
+                    <i class="fas fa-eye"></i> المساعد البصري لذوي الهمم
+                </h2>
+                <p style="text-align: center; margin-bottom: 30px; color: #ddd; font-size: 20px; max-width: 800px; line-height: 1.7;">
+                    هذه الأداة المتطورة تساعد المستخدمين ضعاف البصر على فهم محتوى الصور عن طريق الذكاء الاصطناعي المتقدم. 
+                    يقوم النظام بتحليل الصور ووصف محتواها بدقة، ثم يقرأ الوصف تلقائياً بمجرد ظهوره.
+                </p>
+                
+                <div class="image-preview-container" id="imagePreview">
+                    <div class="placeholder">
+                        <p style="font-size: 40px; margin-bottom: 20px; color: #8a2be2;"><i class="fas fa-cloud-upload-alt"></i></p>
+                        <p>جاري فتح خيارات تحميل الصورة تلقائياً...</p>
+                    </div>
+                </div>
+                
+                <div class="vision-actions">
+                    <button id="chooseImageBtn">
+                        <i class="fas fa-image"></i> اختر صورة
+                    </button>
+                    <button id="readDescriptionBtn" disabled>
+                        <i class="fas fa-volume-up"></i> قراءة الوصف
+                    </button>
+                </div>
+                
+                <div class="auto-read-toggle active" id="autoReadToggle">
+                    <div class="auto-read-icon">🔊</div>
+                    <span>القراءة التلقائية مفعلة</span>
+                </div>
+                
+                <input type="file" id="imageInput" accept="image/*" style="display: none;">
+                
+                <div class="loading-spinner" id="visionSpinner"></div>
+                
+                <div class="vision-description" id="visionOutput">
+                    <div class="vision-description-header">
+                        <i class="fas fa-align-left"></i> <span>وصف الصورة</span>
+                    </div>
+                    <p id="visionDescriptionText" style="font-size: 19px; line-height: 1.8;">
+                        سيقوم النظام بتحليل الصورة تلقائياً ووصف محتواها بمجرد تحميلها. سيتم أيضاً قراءة الوصف تلقائياً بمجرد ظهوره.
+                    </p>
+                </div>
+                
+                <div class="model-info">
+                    <i class="fas fa-cogs"></i> يعمل بنموذج GPT-4o المتقدم لفهم الصور ووصفها بدقة عالية
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="developer-credit">
+        <p>تم تطوير هذا الموقع بواسطة <strong>معاذ عاطف</strong> - مساعد ذوي الهمم لتسهيل حياتهم اليومية</p>
+    </div>
+
+    <div id="toast" class="toast">
+        <span id="toastMessage">تم النسخ إلى الحافظة!</span>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // إنشاء تأثيرات الخلفية السحرية
+            const magicBg = document.getElementById('magicBg');
+            for (let i = 0; i < 50; i++) {
+                const particle = document.createElement('div');
+                particle.classList.add('magic-particle');
+                
+                const size = Math.random() * 8 + 2;
+                particle.style.width = `${size}px`;
+                particle.style.height = `${size}px`;
+                
+                particle.style.left = `${Math.random() * 100}%`;
+                particle.style.top = `${Math.random() * 100}%`;
+                
+                const colors = ['#8a2be2', '#ff7e5f', '#3498db', '#f1c40f'];
+                particle.style.background = colors[Math.floor(Math.random() * colors.length)];
+                
+                particle.style.animationDelay = `${Math.random() * 15}s`;
+                particle.style.animationDuration = `${Math.random() * 10 + 10}s`;
+                
+                magicBg.appendChild(particle);
+            }
+            
+            // عناصر واجهة المستخدم
+            const tabs = document.querySelectorAll('.tab');
+            const tabContents = document.querySelectorAll('.tab-content');
+            const offlineWarning = document.getElementById('offlineWarning');
+            
+            // التحقق من حالة الاتصال بالإنترنت
+            function checkOnlineStatus() {
+                if (!navigator.onLine) {
+                    offlineWarning.style.display = 'block';
+                } else {
+                    offlineWarning.style.display = 'none';
+                }
+            }
+            
+            window.addEventListener('online', checkOnlineStatus);
+            window.addEventListener('offline', checkOnlineStatus);
+            checkOnlineStatus();
+            
+            // عناصر قسم تحويل الصوت
+            const startBtn = document.getElementById('startBtn');
+            const stopBtn = document.getElementById('stopBtn');
+            const readTextBtn = document.getElementById('readTextBtn');
+            const readScreenBtn = document.getElementById('readScreenBtn');
+            const copyBtn = document.getElementById('copyBtn');
+            const outputText = document.getElementById('outputText');
+            const statusText = document.getElementById('statusText');
+            const statusIndicator = document.getElementById('statusIndicator');
+            const voiceInput = document.getElementById('voiceInput');
+            const voiceSendBtn = document.getElementById('voiceSendBtn');
+            const autoCopyIndicator = document.querySelector('.auto-copy-indicator');
+            
+            // عناصر قسم المساعد الذكي
+            const startAiBtn = document.getElementById('startAiBtn');
+            const stopAiBtn = document.getElementById('stopAiBtn');
+            const clearAiBtn = document.getElementById('clearAiBtn');
+            const aiChatContainer = document.getElementById('aiChatContainer');
+            const aiStatusText = document.getElementById('aiStatusText');
+            const aiStatusIndicator = document.getElementById('aiStatusIndicator');
+            const aiInput = document.getElementById('aiInput');
+            const aiSendBtn = document.getElementById('aiSendBtn');
+            const voiceToggle = document.getElementById('voiceToggle');
+            const toast = document.getElementById('toast');
+            const toastMessage = document.getElementById('toastMessage');
+            
+            // عناصر قسم المساعد البصري الجديد
+            const chooseImageBtn = document.getElementById('chooseImageBtn');
+            const readDescriptionBtn = document.getElementById('readDescriptionBtn');
+            const imageInput = document.getElementById('imageInput');
+            const imagePreview = document.getElementById('imagePreview');
+            const visionSpinner = document.getElementById('visionSpinner');
+            const visionOutput = document.getElementById('visionOutput');
+            const visionDescriptionText = document.getElementById('visionDescriptionText');
+            const autoReadToggle = document.getElementById('autoReadToggle');
+            
+            // متغيرات النظام
+            let recognition;
+            let aiRecognition;
+            let finalTranscript = '';
+            let isRecording = false;
+            let isAiRecording = false;
+            let isReading = false;
+            let currentReadingIndex = 0;
+            let readingElements = [];
+            let voiceEnabled = true;
+            let conversationHistory = [
+                {
+                    role: "system",
+                    content: "أنت مساعد ذكي يتحدث العربية. أجب بطريقة واضحة ومفيدة ومنظمة. استخدم لغة عربية فصحى بسيطة."
+                }
+            ];
+            let aiPermissionGranted = false;
+            let aiPermissionDenied = false;
+            let currentImage = null;
+            let autoReadEnabled = true;
+            let visionTabFirstTime = true;
+            
+            // تهيئة ResponsiveVoice
+            responsiveVoice.setDefaultVoice("Arabic Male");
+            
+            // دالة مساعدة للاتصال بالـ API مع معالجة CORS
+            async function fetchWithFallback(url, options) {
+                // استخدام CORS proxy موثوق
+                const proxyUrl = "https://corsproxy.io/?" + encodeURIComponent(url);
+                
+                try {
+                    const response = await fetch(proxyUrl, options);
+                    if (!response.ok) {
+                        throw new Error(`HTTP error! status: ${response.status}`);
+                    }
+                    return response;
+                } catch (error) {
+                    console.error('Request failed:', error);
+                    throw new Error('تعذر الاتصال بالخدمة. يرجى التحقق من اتصالك بالإنترنت والمحاولة مرة أخرى.');
+                }
+            }
+            
+            // تبديل الألسنة
+            tabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    tabs.forEach(t => t.classList.remove('active'));
+                    tabContents.forEach(c => c.classList.remove('active'));
+                    
+                    tab.classList.add('active');
+                    document.getElementById(tab.dataset.tab).classList.add('active');
+                    
+                    // إيقاف أي تسجيل جاري عند التبديل
+                    if (isRecording) stopRecording();
+                    if (isAiRecording) stopAiRecording();
+                    
+                    // تفعيل الصوت تلقائياً عند فتح قسم المساعد الذكي
+                    if (tab.dataset.tab === 'aiTab') {
+                        voiceEnabled = true;
+                        voiceToggle.classList.add('active');
+                        voiceToggle.querySelector('.mic-icon').textContent = '🔊';
+                        voiceToggle.querySelector('span').textContent = 'الردود الصوتية مفعلة';
+                        
+                        // بدء التسجيل تلقائياً عند فتح قسم المساعد الذكي
+                        setTimeout(() => {
+                            if (!isAiRecording && !aiPermissionDenied) {
+                                startAiRecording();
+                            }
+                        }, 300);
+                    }
+                    
+                    // فتح خيارات تحميل الصورة تلقائياً عند فتح قسم المساعد البصري لأول مرة
+                    if (tab.dataset.tab === 'visionTab' && visionTabFirstTime) {
+                        visionTabFirstTime = false;
+                        setTimeout(() => {
+                            imageInput.click();
+                            showToast('📷 تم فتح خيارات تحميل الصورة تلقائياً', 'info');
+                        }, 500);
+                    }
+                });
+            });
+            
+            // تفعيل/تعطيل الصوت للمساعد الذكي
+            voiceToggle.addEventListener('click', function() {
+                voiceEnabled = !voiceEnabled;
+                if (voiceEnabled) {
+                    this.classList.add('active');
+                    this.querySelector('.mic-icon').textContent = '🔊';
+                    this.querySelector('span').textContent = 'الردود الصوتية مفعلة';
+                    showToast('✅ تم تفعيل الردود الصوتية', 'success');
+                } else {
+                    this.classList.remove('active');
+                    this.querySelector('.mic-icon').textContent = '🔇';
+                    this.querySelector('span').textContent = 'الردود الصوتية معطلة';
+                    showToast('🔇 تم تعطيل الردود الصوتية', 'info');
+                }
+            });
+            
+            // تفعيل/تعطيل القراءة التلقائية
+            autoReadToggle.addEventListener('click', function() {
+                autoReadEnabled = !autoReadEnabled;
+                if (autoReadEnabled) {
+                    this.classList.add('active');
+                    this.querySelector('.auto-read-icon').textContent = '🔊';
+                    this.querySelector('span').textContent = 'القراءة التلقائية مفعلة';
+                    showToast('✅ تم تفعيل القراءة التلقائية', 'success');
+                } else {
+                    this.classList.remove('active');
+                    this.querySelector('.auto-read-icon').textContent = '🔇';
+                    this.querySelector('span').textContent = 'ال القراءة التلقائية معطلة';
+                    showToast('🔇 تم تعطيل القراءة التلقائية', 'info');
+                }
+            });
+            
+            // ---------- قسم تحويل الصوت ----------
+            // بدء التسجيل
+            startBtn.addEventListener('click', startRecording);
+            
+            // إيقاف التسجيل
+            stopBtn.addEventListener('click', stopRecording);
+            
+            // قراءة النص المحول فقط
+            readTextBtn.addEventListener('click', function() {
+                if (isReading) {
+                    stopReading();
+                    return;
+                }
+                
+                // إزالة رسالة "تم النسخ تلقائياً" قبل القراءة
+                const autoCopyIndicator = outputText.querySelector('.auto-copy-indicator');
+                if (autoCopyIndicator) {
+                    autoCopyIndicator.remove();
+                }
+                
+                const text = outputText.textContent.trim();
+                if (!text) {
+                    showToast('⚠️ لا يوجد نص للقراءة', 'warning');
+                    return;
+                }
+                
+                isReading = true;
+                readTextBtn.innerHTML = '<i class="fas fa-pause-circle"></i> إيقاف القراءة';
+                statusText.textContent = '▶️ جاري قراءة النص...';
+                
+                // تمييز مربع النص أثناء القراءة
+                outputText.classList.add('reading-highlight');
+                
+                responsiveVoice.speak(text, "Arabic Male", {
+                    rate: 0.8,
+                    pitch: 0.9,
+                    onstart: () => {
+                        statusText.textContent = '▶️ جاري قراءة النص...';
+                    },
+                    onend: () => {
+                        stopReading();
+                        showToast('✅ اكتملت قراءة النص', 'success');
+                    }
+                });
+            });
+            
+            // قراءة الصفحة كاملة
+            readScreenBtn.addEventListener('click', function() {
+                if (isReading) {
+                    stopReading();
+                    return;
+                }
+                
+                prepareScreenReading();
+            });
+            
+            // نسخ النص
+            copyBtn.addEventListener('click', copyOutputText);
+            
+            // تحديث النص
+            voiceSendBtn.addEventListener('click', function() {
+                const text = voiceInput.value.trim();
+                if (text) {
+                    outputText.textContent = text;
+                    showToast('✅ تم تحديث النص', 'success');
+                }
+            });
+            
+            function startRecording() {
+                if (!('webkitSpeechRecognition' in window)) {
+                    showToast('⚠️ المتصفح لا يدعم التعرف على الصوت', 'error');
+                    return;
+                }
+                
+                recognition = new webkitSpeechRecognition();
+                recognition.continuous = true;
+                recognition.interimResults = true;
+                recognition.lang = 'ar-SA';
+                
+                recognition.onstart = function() {
+                    isRecording = true;
+                    toggleButtons(true);
+                    statusText.textContent = '🎙️ جاري التسجيل...';
+                    statusIndicator.className = 'pulse';
+                    outputText.innerHTML = '';
+                    finalTranscript = '';
+                };
+                
+                recognition.onresult = function(event) {
+                    let interimTranscript = '';
+                    let hasFinal = false;
+                    
+                    for (let i = event.resultIndex; i < event.results.length; i++) {
+                        const transcript = event.results[i][0].transcript;
+                        if (event.results[i].isFinal) {
+                            finalTranscript += transcript + '\n';
+                            hasFinal = true;
+                        } else {
+                            interimTranscript += transcript;
+                        }
+                    }
+                    
+                    outputText.innerHTML = finalTranscript + 
+                        (interimTranscript ? '<span style="color:#aaa">' + interimTranscript + '</span>' : '');
+                    
+                    // تحديث حقل الإدخال بالنص الحالي
+                    voiceInput.value = finalTranscript;
+                    
+                    // نسخ النص تلقائياً عند وجود نتيجة نهائية
+                    if (hasFinal) {
+                        copyToClipboard(finalTranscript, true);
+                    }
+                };
+                
+                recognition.onerror = function(event) {
+                    console.error('Recognition error:', event.error);
+                    stopRecording();
+                    showToast('❌ حدث خطأ: ' + event.error, 'error');
+                };
+                
+                recognition.onend = function() {
+                    if (isRecording) {
+                        recognition.start();
+                    }
+                };
+                
+                recognition.start();
+                showToast('بدأ التسجيل الصوتي', 'success');
+            }
+            
+            function stopRecording() {
+                if (recognition) {
+                    recognition.stop();
+                }
+                isRecording = false;
+                toggleButtons(false);
+                statusText.textContent = '🟢 جاهز للبدء';
+                statusIndicator.className = '';
+                showToast('تم إيقاف التسجيل', 'info');
+            }
+            
+            function prepareScreenReading() {
+                // تحديد العناصر المهمة فقط للقراءة
+                const selectors = [
+                    'h1', 'h2', 'h3', 'h4', 'h5', 'h6',
+                    'button:not([disabled])',
+                    '#outputText',
+                    '[aria-label]',
+                    '[role="button"], [role="link"]'
+                ];
+                
+                readingElements = Array.from(document.querySelectorAll(selectors.join(',')))
+                    .filter(el => {
+                        const text = getElementText(el).trim();
+                        return text.length > 0 && 
+                               isElementVisible(el) &&
+                               !el.hasAttribute('aria-hidden');
+                    });
+                
+                if (readingElements.length === 0) {
+                    showToast('⚠️ لم يتم العثور على محتوى للقراءة', 'warning');
+                    return;
+                }
+                
+                isReading = true;
+                currentReadingIndex = 0;
+                readScreenBtn.innerHTML = '<i class="fas fa-pause-circle"></i> إيقاف القراءة';
+                statusText.textContent = '🔍 جاري تحضير المحتوى...';
+                
+                // بدء القراءة بعد تأخير قصير
+                setTimeout(() => {
+                    readNextElement();
+                }, 500);
+            }
+            
+            function readNextElement() {
+                if (!isReading || currentReadingIndex >= readingElements.length) {
+                    stopReading();
+                    return;
+                }
+                
+                const element = readingElements[currentReadingIndex];
+                const elementType = getElementType(element);
+                const elementText = getElementText(element);
+                const fullText = `${elementType} ${elementText}`;
+                
+                // تمييز العنصر أثناء القراءة
+                element.classList.add('reading-highlight');
+                element.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                
+                // إزالة التمييز بعد انتهاء القراءة
+                setTimeout(() => {
+                    element.classList.remove('reading-highlight');
+                }, 3000);
+                
+                responsiveVoice.speak(fullText, "Arabic Male", {
+                    rate: 0.8,
+                    pitch: 0.9,
+                    onstart: () => {
+                        statusText.textContent = `📢 يقرأ: ${elementText.substring(0, 30)}...`;
+                    },
+                    onend: () => {
+                        currentReadingIndex++;
+                        if (currentReadingIndex < readingElements.length) {
+                            setTimeout(readNextElement, 500);
+                        } else {
+                            stopReading();
+                            showToast('✅ اكتملت قراءة الصفحة', 'success');
+                        }
+                    }
+                });
+            }
+            
+            function stopReading() {
+                isReading = false;
+                responsiveVoice.cancel();
+                readTextBtn.innerHTML = '<i class="fas fa-volume-up"></i> قراءة النص';
+                readScreenBtn.innerHTML = '<i class="fas fa-desktop"></i> قراءة الصفحة';
+                statusText.textContent = '🟢 جاهز للبدء';
+                
+                // إزالة أي تمييز باقي
+                document.querySelectorAll('.reading-highlight').forEach(el => {
+                    el.classList.remove('reading-highlight');
+                });
+                
+                // إزالة تمييز مربع النص إذا كان مميزاً
+                outputText.classList.remove('reading-highlight');
+            }
+            
+            function copyOutputText() {
+                const text = outputText.textContent.trim();
+                if (!text) {
+                    showToast('⚠️ لا يوجد نص للنسخ', 'warning');
+                    return;
+                }
+                copyToClipboard(text);
+            }
+            
+            function toggleButtons(recording) {
+                startBtn.disabled = recording;
+                stopBtn.disabled = !recording;
+                readTextBtn.disabled = recording;
+                readScreenBtn.disabled = recording;
+                copyBtn.disabled = recording;
+            }
+            
+            function getElementText(element) {
+                return element.getAttribute('aria-label') || 
+                       element.textContent.trim() || 
+                       element.getAttribute('alt') || 
+                       '';
+            }
+            
+            function getElementType(element) {
+                if (element.tagName.toLowerCase() === 'button') return 'زر';
+                if (element.getAttribute('role') === 'button') return 'زر';
+                if (element.getAttribute('role') === 'link') return 'رابط';
+                if (element.id === 'outputText') return 'النص المحول';
+                if (element.tagName.match(/^h[1-6]$/i)) return 'عنوان';
+                return 'عنصر';
+            }
+            
+            function isElementVisible(element) {
+                const style = getComputedStyle(element);
+                return style.display !== 'none' && 
+                       style.visibility !== 'hidden' &&
+                       element.offsetWidth > 0 &&
+                       element.offsetHeight > 0;
+            }
+            
+            // ---------- قسم المساعد الذكي ----------
+            // بدء تسجيل الصوت للمساعد
+            startAiBtn.addEventListener('click', startAiRecording);
+            
+            // إيقاف تسجيل الصوت
+            stopAiBtn.addEventListener('click', stopAiRecording);
+            
+            // مسح المحادثة
+            clearAiBtn.addEventListener('click', clearAiChat);
+            
+            // إرسال رسالة نصية
+            aiSendBtn.addEventListener('click', function() {
+                const message = aiInput.value.trim();
+                if (message) {
+                    sendMessageToAI(message);
+                    aiInput.value = '';
+                }
+            });
+            
+            // إرسال بالضغط على Enter
+            aiInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    const message = aiInput.value.trim();
+                    if (message) {
+                        sendMessageToAI(message);
+                        aiInput.value = '';
+                    }
+                }
+            });
+            
+            async function startAiRecording() {
+                if (!('webkitSpeechRecognition' in window)) {
+                    showToast('⚠️ المتصفح لا يدعم التعرف على الصوت', 'error');
+                    return;
+                }
+                
+                // إذا لم نكن قد حصلنا على الإذن بعد
+                if (!aiPermissionGranted && !aiRecognition) {
+                    // إنشاء كائن التعرف على الصوت
+                    aiRecognition = new webkitSpeechRecognition();
+                    aiRecognition.continuous = false;
+                    aiRecognition.interimResults = false;
+                    aiRecognition.lang = 'ar-SA';
+                    
+                    // معالجة الأحداث
+                    aiRecognition.onstart = function() {
+                        isAiRecording = true;
+                        startAiBtn.disabled = true;
+                        stopAiBtn.disabled = false;
+                        aiStatusText.textContent = '🎙️ جاري الاستماع... تحدث الآن';
+                        aiStatusIndicator.className = 'pulse';
+                        addAiMessage('user', '...جاري التسجيل');
+                    };
+                    
+                    aiRecognition.onresult = async function(event) {
+                        const transcript = event.results[0][0].transcript;
+                        addAiMessage('user', transcript);
+                        showToast('✈️ جاري إرسال الرسالة...', 'info');
+                        
+                        try {
+                            const aiResponse = await getAIResponse(transcript);
+                            addAiMessage('assistant', aiResponse);
+                            
+                            // قراءة الرد تلقائياً إذا كان الصوت مفعلاً
+                            if (voiceEnabled) {
+                                responsiveVoice.speak(aiResponse, "Arabic Male", {
+                                    rate: 0.8,
+                                    pitch: 0.9,
+                                    onstart: () => {
+                                        aiStatusText.textContent = '🔊 جاري قراءة الرد...';
+                                    },
+                                    onend: () => {
+                                        aiStatusText.textContent = '🟢 جاهز للاستخدام';
+                                        // إعادة فتح المايكروفون تلقائياً بعد الانتهاء من القراءة
+                                        setTimeout(() => {
+                                            if (!isAiRecording) {
+                                                startAiRecording();
+                                            }
+                                        }, 1000);
+                                    }
+                                });
+                            } else {
+                                // إذا كان الصوت معطلاً، نعيد فتح المايكروفون مباشرةً
+                                setTimeout(() => {
+                                    if (!isAiRecording) {
+                                        startAiRecording();
+                                    }
+                                }, 500);
+                            }
+                        } catch (error) {
+                            console.error('AI Error:', error);
+                            addAiMessage('assistant', '⚠️ حدث خطأ: ' + error.message);
+                            showToast('❌ فشل في الاتصال', 'error');
+                            aiStatusText.textContent = '❌ خطأ في الاتصال';
+                        }
+                    };
+                    
+                    aiRecognition.onerror = function(event) {
+                        console.error('AI Recognition error:', event.error);
+                        if (event.error === 'not-allowed' || event.error === 'permission-denied') {
+                            aiPermissionDenied = true;
+                            showToast('❌ تم رفض إذن الميكروفون. يرجى النقر على زر "التحدث إلى المساعد" يدوياً.', 'error');
+                        } else {
+                            showToast('❌ حدث خطأ: ' + event.error, 'error');
+                        }
+                        stopAiRecording();
+                        aiStatusText.textContent = '❌ خطأ في التسجيل';
+                    };
+                    
+                    aiRecognition.onend = function() {
+                        stopAiRecording();
+                    };
+                }
+                
+                // بدء التسجيل
+                if (aiRecognition) {
+                    try {
+                        aiRecognition.start();
+                        aiPermissionGranted = true;
+                    } catch (error) {
+                        console.error('Error starting recognition:', error);
+                        showToast('❌ حدث خطأ في بدء التسجيل', 'error');
+                    }
+                }
+            }
+            
+            function stopAiRecording() {
+                if (aiRecognition) {
+                    aiRecognition.stop();
+                }
+                isAiRecording = false;
+                startAiBtn.disabled = false;
+                stopAiBtn.disabled = true;
+                aiStatusText.textContent = '🟢 جاهز للاستخدام';
+                aiStatusIndicator.className = '';
+            }
+            
+            async function getAIResponse(prompt) {
+                aiStatusText.textContent = '🧠 جاري معالجة الطلب...';
+                aiStatusIndicator.className = 'pulse';
+                
+                // إضافة رسالة المستخدم إلى تاريخ المحادثة
+                conversationHistory.push({
+                    role: "user",
+                    content: prompt
+                });
+                
+                try {
+                    // استخدام المفتاح الجديد
+                    const API_KEY = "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";
+                    const apiUrl = "https://openrouter.ai/api/v1/chat/completions";
+                    
+                    const response = await fetchWithFallback(apiUrl, {
+                        method: "POST",
+                        headers: {
+                            "Content-Type": "application/json",
+                            "Authorization": `Bearer ${API_KEY}`
+                        },
+                        body: JSON.stringify({
+                            model: "openai/gpt-4o",
+                            messages: conversationHistory,
+                            max_tokens: 600,
+                            temperature: 0.7
+                        })
+                    });
+                    
+                    if (!response.ok) {
+                        const errorData = await response.json();
+                        throw new Error(errorData.error?.message || `خطأ في API: ${response.status}`);
+                    }
+                    
+                    const data = await response.json();
+                    
+                    if (data.choices && data.choices[0]) {
+                        const aiResponse = data.choices[0].message.content;
+                        
+                        // إضافة رد المساعد إلى تاريخ المحادثة
+                        conversationHistory.push({
+                            role: "assistant",
+                            content: aiResponse
+                        });
+                        
+                        return aiResponse;
+                    } else {
+                        throw new Error('لا توجد إجابة من الذكاء الاصطناعي');
+                    }
+                } catch (error) {
+                    console.error('Error calling AI:', error);
+                    return "⚠️ حدث خطأ في الاتصال بالذكاء الاصطناعي. يرجى المحاولة مرة أخرى.";
+                } finally {
+                    aiStatusIndicator.className = '';
+                }
+            }
+            
+            function addAiMessage(role, text) {
+                const messageDiv = document.createElement('div');
+                messageDiv.classList.add('ai-message');
+                messageDiv.classList.add(role === 'user' ? 'user-message' : 'assistant-message');
+                
+                const header = document.createElement('div');
+                header.classList.add('ai-message-header');
+                header.innerHTML = role === 'user' ? '<i class="fas fa-user"></i> أنت' : '<i class="fas fa-robot"></i> المساعد الذكي';
+                
+                const content = document.createElement('div');
+                content.textContent = text;
+                
+                messageDiv.appendChild(header);
+                messageDiv.appendChild(content);
+                aiChatContainer.appendChild(messageDiv);
+                
+                // التمرير لأسفل لعرض أحدث رسالة
+                aiChatContainer.scrollTop = aiChatContainer.scrollHeight;
+            }
+            
+            function clearAiChat() {
+                aiChatContainer.innerHTML = '';
+                conversationHistory = [
+                    {
+                        role: "system",
+                        content: "أنت مساعد ذكي يتحدث العربية. أجب بطريقة واضحة ومفيدة ومنظمة. استخدم لغة عربية فصحى بسيطة."
+                    }
+                ];
+                
+                // إضافة الرسالة الترحيبية مرة أخرى
+                addAiMessage('assistant', 'مرحباً! أنا مساعدك الذكي المتكامل. لقد تم تفعيل الميكروفون تلقائياً عند دخولك لهذا القسم. يمكنك التحدث معي الآن مباشرةً! سأجيبك بالصوت تلقائياً!');
+                
+                showToast('🗑️ تم مسح محادثة الذكاء الاصطناعي', 'info');
+            }
+            
+            async function sendMessageToAI(message) {
+                addAiMessage('user', message);
+                showToast('✈️ جاري إرسال الرسالة...', 'info');
+                
+                try {
+                    const aiResponse = await getAIResponse(message);
+                    addAiMessage('assistant', aiResponse);
+                    
+                    // قراءة الرد تلقائياً إذا كان الصوت مفعلاً
+                    if (voiceEnabled) {
+                        responsiveVoice.speak(aiResponse, "Arabic Male", {
+                            rate: 0.8,
+                            pitch: 0.9,
+                            onstart: () => {
+                                aiStatusText.textContent = '🔊 جاري قراءة الرد...';
+                            },
+                            onend: () => {
+                                aiStatusText.textContent = '🟢 جاهز للاستخدام';
+                                // إعادة فتح المايكروفون تلقائياً بعد الانتهاء من القراءة
+                                setTimeout(() => {
+                                    if (!isAiRecording) {
+                                        startAiRecording();
+                                    }
+                                }, 1000);
+                            }
+                        });
+                    } else {
+                        // إذا كان الصوت معطلاً، نعيد فتح المايكروفون مباشرةً
+                        setTimeout(() => {
+                            if (!isAiRecording) {
+                                startAiRecording();
+                            }
+                        }, 500);
+                    }
+                } catch (error) {
+                    console.error('AI Error:', error);
+                    addAiMessage('assistant', '⚠️ حدث خطأ: ' + error.message);
+                    showToast('❌ فشل في الاتصال', 'error');
+                    aiStatusText.textContent = '❌ خطأ في الاتصال';
+                }
+            }
+            
+            // وظيفة عامة لعرض الإشعارات
+            function showToast(message, type) {
+                toastMessage.textContent = message;
+                toast.style.display = 'block';
+                setTimeout(() => {
+                    toast.style.display = 'none';
+                }, 3000);
+            }
+            
+            // وظيفة النسخ إلى الحافظة
+            function copyToClipboard(text, silent = false) {
+                navigator.clipboard.writeText(text).then(() => {
+                    if (!silent) {
+                        showToast('✅ تم النسخ إلى الحافظة!', 'success');
+                    }
+                }).catch(err => {
+                    if (!silent) {
+                        console.error('Failed to copy:', err);
+                        showToast('❌ فشل في النسخ', 'error');
+                    }
+                });
+            }
+            
+            // ---------- قسم المساعد البصري الجديد ----------
+            // اختيار صورة
+            chooseImageBtn.addEventListener('click', function() {
+                imageInput.click();
+            });
+            
+            imageInput.addEventListener('change', function(e) {
+                if (e.target.files && e.target.files[0]) {
+                    const file = e.target.files[0];
+                    const reader = new FileReader();
+                    
+                    reader.onload = function(event) {
+                        // عرض معاينة الصورة
+                        imagePreview.innerHTML = '';
+                        const img = document.createElement('img');
+                        img.src = event.target.result;
+                        imagePreview.appendChild(img);
+                        
+                        // تخزين الصورة الحالية
+                        currentImage = event.target.result;
+                        
+                        // تفعيل زر قراءة الوصف
+                        readDescriptionBtn.disabled = true;
+                        
+                        // مسح أي وصف سابق
+                        visionDescriptionText.textContent = 'جاري تحليل الصورة تلقائياً...';
+                        
+                        // تحليل الصورة تلقائياً
+                        setTimeout(() => {
+                            analyzeImage();
+                        }, 500);
+                    }
+                    
+                    reader.readAsDataURL(file);
+                }
+            });
+            
+            // تحليل الصورة (يتم استدعاؤها تلقائياً بعد تحميل الصورة)
+            async function analyzeImage() {
+                if (!currentImage) {
+                    showToast('⚠️ لم يتم تحميل أي صورة', 'warning');
+                    return;
+                }
+                
+                try {
+                    // عرض مؤشر التحميل
+                    visionSpinner.style.display = 'block';
+                    visionDescriptionText.textContent = 'جاري تحليل الصورة...';
+                    
+                    // إرسال الصورة إلى API
+                    // استخدام المفتاح الجديد
+                    const API_KEY = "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";
+                    const apiUrl = "https://openrouter.ai/api/v1/chat/completions";
+                    
+                    const response = await fetchWithFallback(apiUrl, {
+                        method: "POST",
+                        headers: {
+                            "Content-Type": "application/json",
+                            "Authorization": `Bearer ${API_KEY}`
+                        },
+                        body: JSON.stringify({
+                            model: "openai/gpt-4o",
+                            messages: [
+                                {
+                                    role: "system",
+                                    content: "أنت مساعد بصري يساعد ذوي الاحتياجات الخاصة. قم بوصف الصورة بدقة وبطريقة مفيدة ومفصلة. ركز على العناصر المهمة في الصورة وقدم وصفاً شاملاً."
+                                },
+                                {
+                                    role: "user",
+                                    content: [
+                                        {
+                                            type: "text",
+                                            text: "ما الذي تراه في هذه الصورة؟ قدم وصفاً مفصلاً باللغة العربية."
+                                        },
+                                        {
+                                            type: "image_url",
+                                            image_url: {
+                                                url: currentImage
+                                            }
+                                        }
+                                    ]
+                                }
+                            ],
+                            max_tokens: 1000
+                        })
+                    });
+                    
+                    if (!response.ok) {
+                        const errorData = await response.json();
+                        throw new Error(errorData.error?.message || `خطأ في API: ${response.status}`);
+                    }
+                    
+                    const data = await response.json();
+                    
+                    if (data.choices && data.choices[0]) {
+                        const description = data.choices[0].message.content;
+                        visionDescriptionText.textContent = description;
+                        readDescriptionBtn.disabled = false;
+                        showToast('✅ تم تحليل الصورة بنجاح', 'success');
+                        
+                        // قراءة الوصف تلقائياً إذا كانت الميزة مفعلة
+                        if (autoReadEnabled) {
+                            responsiveVoice.speak(description, "Arabic Male", {
+                                rate: 0.8,
+                                pitch: 0.9
+                            });
+                            showToast('🔊 جاري قراءة وصف الصورة تلقائياً', 'info');
+                        }
+                    } else {
+                        throw new Error('لا توجد إجابة من الذكاء الاصطناعي');
+                    }
+                } catch (error) {
+                    console.error('Vision AI Error:', error);
+                    visionDescriptionText.textContent = '❌ حدث خطأ في تحليل الصورة: ' + error.message;
+                    showToast('❌ فشل في تحليل الصورة', 'error');
+                } finally {
+                    visionSpinner.style.display = 'none';
+                }
+            }
+            
+            // قراءة وصف الصورة
+            readDescriptionBtn.addEventListener('click', function() {
+                const description = visionDescriptionText.textContent;
+                if (description && description !== 'سيظهر وصف الصورة هنا بعد التحليل...') {
+                    responsiveVoice.speak(description, "Arabic Male", {
+                        rate: 0.8,
+                        pitch: 0.9
+                    });
+                    showToast('🔊 جاري قراءة وصف الصورة', 'info');
+                } else {
+                    showToast('⚠️ لا يوجد وصف للقراءة', 'warning');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
