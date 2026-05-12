@@ -896,9 +896,9 @@
             <div id="aiChatContainer">
                 <div class="ai-message assistant-message">
                     <div class="ai-message-header">
-                        <i class="fas fa-robot"></i> المساعد الذكي
+                        <i class="fas fa-robot"></i> المساعد الذكي (Gemini)
                     </div>
-                    <div>مرحباً! أنا مساعدك الذكي المتكامل. لقد تم تفعيل الميكروفون تلقائياً عند دخولك لهذا القسم. يمكنك التحدث معي الآن مباشرةً! سأجيبك بالصوت تلقائياً!</div>
+                    <div>مرحباً! أنا مساعدك الذكي المتكامل بقوة Gemini. لقد تم تفعيل الميكروفون تلقائياً عند دخولك لهذا القسم. يمكنك التحدث معي أو الكتابة!</div>
                 </div>
             </div>
             
@@ -929,7 +929,7 @@
             </div>
             
             <div class="model-info">
-                <i class="fas fa-microchip"></i> يعمل بنموذج ذكي متقدم مع دعم الصوت التلقائي
+                <i class="fas fa-microchip"></i> يعمل بنموذج Google Gemini الذكي المتقدم مع دعم الصوت التلقائي
             </div>
         </div>
         
@@ -940,7 +940,7 @@
                     <i class="fas fa-eye"></i> المساعد البصري لذوي الهمم
                 </h2>
                 <p style="text-align: center; margin-bottom: 30px; color: #ddd; font-size: 20px; max-width: 800px; line-height: 1.7;">
-                    هذه الأداة المتطورة تساعد المستخدمين ضعاف البصر على فهم محتوى الصور عن طريق الذكاء الاصطناعي المتقدم. 
+                    هذه الأداة المتطورة تساعد المستخدمين ضعاف البصر على فهم محتوى الصور عن طريق الذكاء الاصطناعي المتقدم.
                     يقوم النظام بتحليل الصور ووصف محتواها بدقة، ثم يقرأ الوصف تلقائياً بمجرد ظهوره.
                 </p>
                 
@@ -974,19 +974,19 @@
                         <i class="fas fa-align-left"></i> <span>وصف الصورة</span>
                     </div>
                     <p id="visionDescriptionText" style="font-size: 19px; line-height: 1.8;">
-                        سيقوم النظام بتحليل الصورة تلقائياً ووصف محتواها بمجرد تحميلها. سيتم أيضاً قراءة الوصف تلقائياً بمجرد ظهوره.
+                        سيقوم النظام بتحليل الصورة تلقائياً ووصف محتواها بمجرد تحميلها. سيتم أيضاً قراءة الوصف تلقائياً إذا كانت القراءة التلقائية مفعلة.
                     </p>
                 </div>
                 
                 <div class="model-info">
-                    <i class="fas fa-cogs"></i> يعمل بنموذج GPT-4o المتقدم لفهم الصور ووصفها بدقة عالية
+                    <i class="fas fa-cogs"></i> يعمل بنموذج Gemini Pro Vision المتقدم لفهم الصور ووصفها بدقة عالية
                 </div>
             </div>
         </div>
     </div>
 
     <div class="developer-credit">
-        <p>تم تطوير هذا الموقع بواسطة <strong>معاذ عاطف</strong> - مساعد ذوي الهمم لتسهيل حياتهم اليومية</p>
+        <p>تم تطوير هذا الموقع بواسطة <strong>معاذ عاطف</strong> - مساعد ذوي الهمم لتسهيل حياتهم اليومية | بقوة Google Gemini API</p>
     </div>
 
     <div id="toast" class="toast">
@@ -994,893 +994,273 @@
     </div>
 
     <script>
-        document.addEventListener('DOMContentLoaded', function() {
-            // إنشاء تأثيرات الخلفية السحرية
+        // ==================== Gemini API Configuration ====================
+        const GEMINI_API_KEY = 'AIzaSyBWVILtD7RUjc0HBXj5XAu-yh3-TbwPd-s';
+        const GEMINI_PROJECT_ID = 'projects/769360781513';
+        const GEMINI_PROJECT_NUMBER = '769360781513';
+        const GEMINI_API_ENDPOINT = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash-latest:generateContent';
+        const GEMINI_VISION_ENDPOINT = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash-latest:generateContent';
+
+        // ==================== Gemini API Call Function ====================
+        async function callGeminiAPI(userMessage, conversationHistory = []) {
+            try {
+                const contents = [
+                    ...conversationHistory,
+                    {
+                        role: "user",
+                        parts: [{ text: userMessage }]
+                    }
+                ];
+
+                const response = await fetch(`${GEMINI_API_ENDPOINT}?key=${GEMINI_API_KEY}`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        contents: contents,
+                        generationConfig: {
+                            temperature: 0.7,
+                            topP: 0.95,
+                            maxOutputTokens: 1000,
+                        },
+                        safetySettings: [
+                            {
+                                category: "HARM_CATEGORY_HARASSMENT",
+                                threshold: "BLOCK_ONLY_HIGH"
+                            }
+                        ]
+                    })
+                });
+
+                if (!response.ok) {
+                    throw new Error(`Gemini API Error: ${response.status} ${response.statusText}`);
+                }
+
+                const data = await response.json();
+                const aiResponse = data.candidates[0].content.parts[0].text;
+                return aiResponse;
+            } catch (error) {
+                console.error('Gemini API Error:', error);
+                return 'عذراً، حدث خطأ في الاتصال بـ Gemini. حاول مرة أخرى.';
+            }
+        }
+
+        // ==================== Gemini Vision API Call ====================
+        async function callGeminiVisionAPI(base64Image, prompt = "وصف هذه الصورة بشكل مفصل بالعربية") {
+            try {
+                const response = await fetch(`${GEMINI_VISION_ENDPOINT}?key=${GEMINI_API_KEY}`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        contents: [
+                            {
+                                parts: [
+                                    { text: prompt },
+                                    {
+                                        inline_data: {
+                                            mime_type: "image/jpeg",
+                                            data: base64Image
+                                        }
+                                    }
+                                ]
+                            }
+                        ],
+                        generationConfig: {
+                            temperature: 0.7,
+                            topP: 0.95,
+                            maxOutputTokens: 1500,
+                        }
+                    })
+                });
+
+                if (!response.ok) {
+                    throw new Error(`Gemini Vision API Error: ${response.status}`);
+                }
+
+                const data = await response.json();
+                const description = data.candidates[0].content.parts[0].text;
+                return description;
+            } catch (error) {
+                console.error('Gemini Vision API Error:', error);
+                return 'عذراً، حدث خطأ في تحليل الصورة. حاول مرة أخرى.';
+            }
+        }
+
+        // ==================== UI Elements ====================
+        const tabs = document.querySelectorAll('.tab');
+        const tabContents = document.querySelectorAll('.tab-content');
+        const aiChatContainer = document.getElementById('aiChatContainer');
+        const aiInput = document.getElementById('aiInput');
+        const aiSendBtn = document.getElementById('aiSendBtn');
+        const clearAiBtn = document.getElementById('clearAiBtn');
+        const voiceToggle = document.getElementById('voiceToggle');
+        const chooseImageBtn = document.getElementById('chooseImageBtn');
+        const imageInput = document.getElementById('imageInput');
+        const imagePreview = document.getElementById('imagePreview');
+        const visionDescriptionText = document.getElementById('visionDescriptionText');
+        const visionSpinner = document.getElementById('visionSpinner');
+        const autoReadToggle = document.getElementById('autoReadToggle');
+        const readDescriptionBtn = document.getElementById('readDescriptionBtn');
+        const toast = document.getElementById('toast');
+        const toastMessage = document.getElementById('toastMessage');
+
+        let conversationHistory = [];
+        let voiceResponsesEnabled = true;
+
+        // ==================== Tab Navigation ====================
+        tabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                tabs.forEach(t => t.classList.remove('active'));
+                tabContents.forEach(c => c.classList.remove('active'));
+                
+                tab.classList.add('active');
+                const tabId = tab.dataset.tab;
+                document.getElementById(tabId).classList.add('active');
+            });
+        });
+
+        // ==================== AI Chat Functionality ====================
+        aiSendBtn.addEventListener('click', async () => {
+            const message = aiInput.value.trim();
+            if (!message) return;
+
+            // Display user message
+            const userMessageDiv = document.createElement('div');
+            userMessageDiv.className = 'ai-message user-message';
+            userMessageDiv.innerHTML = `<div class="ai-message-header"><i class="fas fa-user"></i> أنت</div><div>${message}</div>`;
+            aiChatContainer.appendChild(userMessageDiv);
+
+            aiInput.value = '';
+            aiSendBtn.disabled = true;
+
+            // Add to conversation history
+            conversationHistory.push({
+                role: "user",
+                parts: [{ text: message }]
+            });
+
+            // Call Gemini API
+            const aiResponse = await callGeminiAPI(message, conversationHistory);
+
+            // Display AI response
+            const aiMessageDiv = document.createElement('div');
+            aiMessageDiv.className = 'ai-message assistant-message';
+            aiMessageDiv.innerHTML = `<div class="ai-message-header"><i class="fas fa-robot"></i> المساعد الذكي (Gemini)</div><div>${aiResponse}</div>`;
+            aiChatContainer.appendChild(aiMessageDiv);
+
+            // Add to conversation history
+            conversationHistory.push({
+                role: "model",
+                parts: [{ text: aiResponse }]
+            });
+
+            // Read response if voice is enabled
+            if (voiceResponsesEnabled && responsiveVoice) {
+                responsiveVoice.speak(aiResponse, 'Arabic Female', { rate: 1 });
+            }
+
+            aiChatContainer.scrollTop = aiChatContainer.scrollHeight;
+            aiSendBtn.disabled = false;
+        });
+
+        aiInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') aiSendBtn.click();
+        });
+
+        clearAiBtn.addEventListener('click', () => {
+            conversationHistory = [];
+            aiChatContainer.innerHTML = `
+                <div class="ai-message assistant-message">
+                    <div class="ai-message-header">
+                        <i class="fas fa-robot"></i> المساعد الذكي (Gemini)
+                    </div>
+                    <div>تم مسح المحادثة. ما الذي تود أن تسأل عني؟</div>
+                </div>
+            `;
+        });
+
+        voiceToggle.addEventListener('click', () => {
+            voiceResponsesEnabled = !voiceResponsesEnabled;
+            voiceToggle.classList.toggle('active');
+        });
+
+        // ==================== Vision Tab Functionality ====================
+        chooseImageBtn.addEventListener('click', () => imageInput.click());
+
+        imageInput.addEventListener('change', async (e) => {
+            const file = e.target.files[0];
+            if (!file) return;
+
+            // Display image preview
+            const reader = new FileReader();
+            reader.onload = async (event) => {
+                const imageSrc = event.target.result;
+                imagePreview.innerHTML = `<img src="${imageSrc}" alt="Selected Image">`;
+                readDescriptionBtn.disabled = false;
+
+                // Auto-analyze image if auto-read is enabled
+                if (autoReadToggle.classList.contains('active')) {
+                    analyzeImage(imageSrc);
+                }
+            };
+            reader.readAsDataURL(file);
+        });
+
+        async function analyzeImage(imageSrc) {
+            visionSpinner.style.display = 'block';
+            
+            // Convert data URL to base64
+            const base64Image = imageSrc.split(',')[1];
+            
+            const description = await callGeminiVisionAPI(base64Image);
+            visionDescriptionText.textContent = description;
+            
+            visionSpinner.style.display = 'none';
+            readDescriptionBtn.disabled = false;
+
+            // Read description if auto-read is enabled
+            if (autoReadToggle.classList.contains('active') && responsiveVoice) {
+                responsiveVoice.speak(description, 'Arabic Female', { rate: 1 });
+            }
+        }
+
+        readDescriptionBtn.addEventListener('click', () => {
+            const text = visionDescriptionText.textContent;
+            if (text && responsiveVoice) {
+                responsiveVoice.speak(text, 'Arabic Female', { rate: 1 });
+            }
+        });
+
+        autoReadToggle.addEventListener('click', () => {
+            autoReadToggle.classList.toggle('active');
+        });
+
+        // ==================== Magic Background Effect ====================
+        function createMagicParticles() {
             const magicBg = document.getElementById('magicBg');
             for (let i = 0; i < 50; i++) {
                 const particle = document.createElement('div');
-                particle.classList.add('magic-particle');
-                
-                const size = Math.random() * 8 + 2;
-                particle.style.width = `${size}px`;
-                particle.style.height = `${size}px`;
-                
-                particle.style.left = `${Math.random() * 100}%`;
-                particle.style.top = `${Math.random() * 100}%`;
-                
-                const colors = ['#8a2be2', '#ff7e5f', '#3498db', '#f1c40f'];
-                particle.style.background = colors[Math.floor(Math.random() * colors.length)];
-                
-                particle.style.animationDelay = `${Math.random() * 15}s`;
-                particle.style.animationDuration = `${Math.random() * 10 + 10}s`;
-                
+                particle.className = 'magic-particle';
+                particle.style.width = Math.random() * 100 + 20 + 'px';
+                particle.style.height = particle.style.width;
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.top = Math.random() * 100 + '%';
+                particle.style.animationDuration = (Math.random() * 10 + 15) + 's';
+                particle.style.animationDelay = Math.random() * 5 + 's';
                 magicBg.appendChild(particle);
             }
-            
-            // عناصر واجهة المستخدم
-            const tabs = document.querySelectorAll('.tab');
-            const tabContents = document.querySelectorAll('.tab-content');
-            const offlineWarning = document.getElementById('offlineWarning');
-            
-            // التحقق من حالة الاتصال بالإنترنت
-            function checkOnlineStatus() {
-                if (!navigator.onLine) {
-                    offlineWarning.style.display = 'block';
-                } else {
-                    offlineWarning.style.display = 'none';
-                }
-            }
-            
-            window.addEventListener('online', checkOnlineStatus);
-            window.addEventListener('offline', checkOnlineStatus);
-            checkOnlineStatus();
-            
-            // عناصر قسم تحويل الصوت
-            const startBtn = document.getElementById('startBtn');
-            const stopBtn = document.getElementById('stopBtn');
-            const readTextBtn = document.getElementById('readTextBtn');
-            const readScreenBtn = document.getElementById('readScreenBtn');
-            const copyBtn = document.getElementById('copyBtn');
-            const outputText = document.getElementById('outputText');
-            const statusText = document.getElementById('statusText');
-            const statusIndicator = document.getElementById('statusIndicator');
-            const voiceInput = document.getElementById('voiceInput');
-            const voiceSendBtn = document.getElementById('voiceSendBtn');
-            const autoCopyIndicator = document.querySelector('.auto-copy-indicator');
-            
-            // عناصر قسم المساعد الذكي
-            const startAiBtn = document.getElementById('startAiBtn');
-            const stopAiBtn = document.getElementById('stopAiBtn');
-            const clearAiBtn = document.getElementById('clearAiBtn');
-            const aiChatContainer = document.getElementById('aiChatContainer');
-            const aiStatusText = document.getElementById('aiStatusText');
-            const aiStatusIndicator = document.getElementById('aiStatusIndicator');
-            const aiInput = document.getElementById('aiInput');
-            const aiSendBtn = document.getElementById('aiSendBtn');
-            const voiceToggle = document.getElementById('voiceToggle');
-            const toast = document.getElementById('toast');
-            const toastMessage = document.getElementById('toastMessage');
-            
-            // عناصر قسم المساعد البصري الجديد
-            const chooseImageBtn = document.getElementById('chooseImageBtn');
-            const readDescriptionBtn = document.getElementById('readDescriptionBtn');
-            const imageInput = document.getElementById('imageInput');
-            const imagePreview = document.getElementById('imagePreview');
-            const visionSpinner = document.getElementById('visionSpinner');
-            const visionOutput = document.getElementById('visionOutput');
-            const visionDescriptionText = document.getElementById('visionDescriptionText');
-            const autoReadToggle = document.getElementById('autoReadToggle');
-            
-            // متغيرات النظام
-            let recognition;
-            let aiRecognition;
-            let finalTranscript = '';
-            let isRecording = false;
-            let isAiRecording = false;
-            let isReading = false;
-            let currentReadingIndex = 0;
-            let readingElements = [];
-            let voiceEnabled = true;
-            let conversationHistory = [
-                {
-                    role: "system",
-                    content: "أنت مساعد ذكي يتحدث العربية. أجب بطريقة واضحة ومفيدة ومنظمة. استخدم لغة عربية فصحى بسيطة."
-                }
-            ];
-            let aiPermissionGranted = false;
-            let aiPermissionDenied = false;
-            let currentImage = null;
-            let autoReadEnabled = true;
-            let visionTabFirstTime = true;
-            
-            // تهيئة ResponsiveVoice
-            responsiveVoice.setDefaultVoice("Arabic Male");
-            
-            // دالة مساعدة للاتصال بالـ API مع معالجة CORS
-            async function fetchWithFallback(url, options) {
-                // استخدام CORS proxy موثوق
-                const proxyUrl = "https://corsproxy.io/?" + encodeURIComponent(url);
-                
-                try {
-                    const response = await fetch(proxyUrl, options);
-                    if (!response.ok) {
-                        throw new Error(`HTTP error! status: ${response.status}`);
-                    }
-                    return response;
-                } catch (error) {
-                    console.error('Request failed:', error);
-                    throw new Error('تعذر الاتصال بالخدمة. يرجى التحقق من اتصالك بالإنترنت والمحاولة مرة أخرى.');
-                }
-            }
-            
-            // تبديل الألسنة
-            tabs.forEach(tab => {
-                tab.addEventListener('click', () => {
-                    tabs.forEach(t => t.classList.remove('active'));
-                    tabContents.forEach(c => c.classList.remove('active'));
-                    
-                    tab.classList.add('active');
-                    document.getElementById(tab.dataset.tab).classList.add('active');
-                    
-                    // إيقاف أي تسجيل جاري عند التبديل
-                    if (isRecording) stopRecording();
-                    if (isAiRecording) stopAiRecording();
-                    
-                    // تفعيل الصوت تلقائياً عند فتح قسم المساعد الذكي
-                    if (tab.dataset.tab === 'aiTab') {
-                        voiceEnabled = true;
-                        voiceToggle.classList.add('active');
-                        voiceToggle.querySelector('.mic-icon').textContent = '🔊';
-                        voiceToggle.querySelector('span').textContent = 'الردود الصوتية مفعلة';
-                        
-                        // بدء التسجيل تلقائياً عند فتح قسم المساعد الذكي
-                        setTimeout(() => {
-                            if (!isAiRecording && !aiPermissionDenied) {
-                                startAiRecording();
-                            }
-                        }, 300);
-                    }
-                    
-                    // فتح خيارات تحميل الصورة تلقائياً عند فتح قسم المساعد البصري لأول مرة
-                    if (tab.dataset.tab === 'visionTab' && visionTabFirstTime) {
-                        visionTabFirstTime = false;
-                        setTimeout(() => {
-                            imageInput.click();
-                            showToast('📷 تم فتح خيارات تحميل الصورة تلقائياً', 'info');
-                        }, 500);
-                    }
-                });
-            });
-            
-            // تفعيل/تعطيل الصوت للمساعد الذكي
-            voiceToggle.addEventListener('click', function() {
-                voiceEnabled = !voiceEnabled;
-                if (voiceEnabled) {
-                    this.classList.add('active');
-                    this.querySelector('.mic-icon').textContent = '🔊';
-                    this.querySelector('span').textContent = 'الردود الصوتية مفعلة';
-                    showToast('✅ تم تفعيل الردود الصوتية', 'success');
-                } else {
-                    this.classList.remove('active');
-                    this.querySelector('.mic-icon').textContent = '🔇';
-                    this.querySelector('span').textContent = 'الردود الصوتية معطلة';
-                    showToast('🔇 تم تعطيل الردود الصوتية', 'info');
-                }
-            });
-            
-            // تفعيل/تعطيل القراءة التلقائية
-            autoReadToggle.addEventListener('click', function() {
-                autoReadEnabled = !autoReadEnabled;
-                if (autoReadEnabled) {
-                    this.classList.add('active');
-                    this.querySelector('.auto-read-icon').textContent = '🔊';
-                    this.querySelector('span').textContent = 'القراءة التلقائية مفعلة';
-                    showToast('✅ تم تفعيل القراءة التلقائية', 'success');
-                } else {
-                    this.classList.remove('active');
-                    this.querySelector('.auto-read-icon').textContent = '🔇';
-                    this.querySelector('span').textContent = 'ال القراءة التلقائية معطلة';
-                    showToast('🔇 تم تعطيل القراءة التلقائية', 'info');
-                }
-            });
-            
-            // ---------- قسم تحويل الصوت ----------
-            // بدء التسجيل
-            startBtn.addEventListener('click', startRecording);
-            
-            // إيقاف التسجيل
-            stopBtn.addEventListener('click', stopRecording);
-            
-            // قراءة النص المحول فقط
-            readTextBtn.addEventListener('click', function() {
-                if (isReading) {
-                    stopReading();
-                    return;
-                }
-                
-                // إزالة رسالة "تم النسخ تلقائياً" قبل القراءة
-                const autoCopyIndicator = outputText.querySelector('.auto-copy-indicator');
-                if (autoCopyIndicator) {
-                    autoCopyIndicator.remove();
-                }
-                
-                const text = outputText.textContent.trim();
-                if (!text) {
-                    showToast('⚠️ لا يوجد نص للقراءة', 'warning');
-                    return;
-                }
-                
-                isReading = true;
-                readTextBtn.innerHTML = '<i class="fas fa-pause-circle"></i> إيقاف القراءة';
-                statusText.textContent = '▶️ جاري قراءة النص...';
-                
-                // تمييز مربع النص أثناء القراءة
-                outputText.classList.add('reading-highlight');
-                
-                responsiveVoice.speak(text, "Arabic Male", {
-                    rate: 0.8,
-                    pitch: 0.9,
-                    onstart: () => {
-                        statusText.textContent = '▶️ جاري قراءة النص...';
-                    },
-                    onend: () => {
-                        stopReading();
-                        showToast('✅ اكتملت قراءة النص', 'success');
-                    }
-                });
-            });
-            
-            // قراءة الصفحة كاملة
-            readScreenBtn.addEventListener('click', function() {
-                if (isReading) {
-                    stopReading();
-                    return;
-                }
-                
-                prepareScreenReading();
-            });
-            
-            // نسخ النص
-            copyBtn.addEventListener('click', copyOutputText);
-            
-            // تحديث النص
-            voiceSendBtn.addEventListener('click', function() {
-                const text = voiceInput.value.trim();
-                if (text) {
-                    outputText.textContent = text;
-                    showToast('✅ تم تحديث النص', 'success');
-                }
-            });
-            
-            function startRecording() {
-                if (!('webkitSpeechRecognition' in window)) {
-                    showToast('⚠️ المتصفح لا يدعم التعرف على الصوت', 'error');
-                    return;
-                }
-                
-                recognition = new webkitSpeechRecognition();
-                recognition.continuous = true;
-                recognition.interimResults = true;
-                recognition.lang = 'ar-SA';
-                
-                recognition.onstart = function() {
-                    isRecording = true;
-                    toggleButtons(true);
-                    statusText.textContent = '🎙️ جاري التسجيل...';
-                    statusIndicator.className = 'pulse';
-                    outputText.innerHTML = '';
-                    finalTranscript = '';
-                };
-                
-                recognition.onresult = function(event) {
-                    let interimTranscript = '';
-                    let hasFinal = false;
-                    
-                    for (let i = event.resultIndex; i < event.results.length; i++) {
-                        const transcript = event.results[i][0].transcript;
-                        if (event.results[i].isFinal) {
-                            finalTranscript += transcript + '\n';
-                            hasFinal = true;
-                        } else {
-                            interimTranscript += transcript;
-                        }
-                    }
-                    
-                    outputText.innerHTML = finalTranscript + 
-                        (interimTranscript ? '<span style="color:#aaa">' + interimTranscript + '</span>' : '');
-                    
-                    // تحديث حقل الإدخال بالنص الحالي
-                    voiceInput.value = finalTranscript;
-                    
-                    // نسخ النص تلقائياً عند وجود نتيجة نهائية
-                    if (hasFinal) {
-                        copyToClipboard(finalTranscript, true);
-                    }
-                };
-                
-                recognition.onerror = function(event) {
-                    console.error('Recognition error:', event.error);
-                    stopRecording();
-                    showToast('❌ حدث خطأ: ' + event.error, 'error');
-                };
-                
-                recognition.onend = function() {
-                    if (isRecording) {
-                        recognition.start();
-                    }
-                };
-                
-                recognition.start();
-                showToast('بدأ التسجيل الصوتي', 'success');
-            }
-            
-            function stopRecording() {
-                if (recognition) {
-                    recognition.stop();
-                }
-                isRecording = false;
-                toggleButtons(false);
-                statusText.textContent = '🟢 جاهز للبدء';
-                statusIndicator.className = '';
-                showToast('تم إيقاف التسجيل', 'info');
-            }
-            
-            function prepareScreenReading() {
-                // تحديد العناصر المهمة فقط للقراءة
-                const selectors = [
-                    'h1', 'h2', 'h3', 'h4', 'h5', 'h6',
-                    'button:not([disabled])',
-                    '#outputText',
-                    '[aria-label]',
-                    '[role="button"], [role="link"]'
-                ];
-                
-                readingElements = Array.from(document.querySelectorAll(selectors.join(',')))
-                    .filter(el => {
-                        const text = getElementText(el).trim();
-                        return text.length > 0 && 
-                               isElementVisible(el) &&
-                               !el.hasAttribute('aria-hidden');
-                    });
-                
-                if (readingElements.length === 0) {
-                    showToast('⚠️ لم يتم العثور على محتوى للقراءة', 'warning');
-                    return;
-                }
-                
-                isReading = true;
-                currentReadingIndex = 0;
-                readScreenBtn.innerHTML = '<i class="fas fa-pause-circle"></i> إيقاف القراءة';
-                statusText.textContent = '🔍 جاري تحضير المحتوى...';
-                
-                // بدء القراءة بعد تأخير قصير
-                setTimeout(() => {
-                    readNextElement();
-                }, 500);
-            }
-            
-            function readNextElement() {
-                if (!isReading || currentReadingIndex >= readingElements.length) {
-                    stopReading();
-                    return;
-                }
-                
-                const element = readingElements[currentReadingIndex];
-                const elementType = getElementType(element);
-                const elementText = getElementText(element);
-                const fullText = `${elementType} ${elementText}`;
-                
-                // تمييز العنصر أثناء القراءة
-                element.classList.add('reading-highlight');
-                element.scrollIntoView({ behavior: 'smooth', block: 'center' });
-                
-                // إزالة التمييز بعد انتهاء القراءة
-                setTimeout(() => {
-                    element.classList.remove('reading-highlight');
-                }, 3000);
-                
-                responsiveVoice.speak(fullText, "Arabic Male", {
-                    rate: 0.8,
-                    pitch: 0.9,
-                    onstart: () => {
-                        statusText.textContent = `📢 يقرأ: ${elementText.substring(0, 30)}...`;
-                    },
-                    onend: () => {
-                        currentReadingIndex++;
-                        if (currentReadingIndex < readingElements.length) {
-                            setTimeout(readNextElement, 500);
-                        } else {
-                            stopReading();
-                            showToast('✅ اكتملت قراءة الصفحة', 'success');
-                        }
-                    }
-                });
-            }
-            
-            function stopReading() {
-                isReading = false;
-                responsiveVoice.cancel();
-                readTextBtn.innerHTML = '<i class="fas fa-volume-up"></i> قراءة النص';
-                readScreenBtn.innerHTML = '<i class="fas fa-desktop"></i> قراءة الصفحة';
-                statusText.textContent = '🟢 جاهز للبدء';
-                
-                // إزالة أي تمييز باقي
-                document.querySelectorAll('.reading-highlight').forEach(el => {
-                    el.classList.remove('reading-highlight');
-                });
-                
-                // إزالة تمييز مربع النص إذا كان مميزاً
-                outputText.classList.remove('reading-highlight');
-            }
-            
-            function copyOutputText() {
-                const text = outputText.textContent.trim();
-                if (!text) {
-                    showToast('⚠️ لا يوجد نص للنسخ', 'warning');
-                    return;
-                }
-                copyToClipboard(text);
-            }
-            
-            function toggleButtons(recording) {
-                startBtn.disabled = recording;
-                stopBtn.disabled = !recording;
-                readTextBtn.disabled = recording;
-                readScreenBtn.disabled = recording;
-                copyBtn.disabled = recording;
-            }
-            
-            function getElementText(element) {
-                return element.getAttribute('aria-label') || 
-                       element.textContent.trim() || 
-                       element.getAttribute('alt') || 
-                       '';
-            }
-            
-            function getElementType(element) {
-                if (element.tagName.toLowerCase() === 'button') return 'زر';
-                if (element.getAttribute('role') === 'button') return 'زر';
-                if (element.getAttribute('role') === 'link') return 'رابط';
-                if (element.id === 'outputText') return 'النص المحول';
-                if (element.tagName.match(/^h[1-6]$/i)) return 'عنوان';
-                return 'عنصر';
-            }
-            
-            function isElementVisible(element) {
-                const style = getComputedStyle(element);
-                return style.display !== 'none' && 
-                       style.visibility !== 'hidden' &&
-                       element.offsetWidth > 0 &&
-                       element.offsetHeight > 0;
-            }
-            
-            // ---------- قسم المساعد الذكي ----------
-            // بدء تسجيل الصوت للمساعد
-            startAiBtn.addEventListener('click', startAiRecording);
-            
-            // إيقاف تسجيل الصوت
-            stopAiBtn.addEventListener('click', stopAiRecording);
-            
-            // مسح المحادثة
-            clearAiBtn.addEventListener('click', clearAiChat);
-            
-            // إرسال رسالة نصية
-            aiSendBtn.addEventListener('click', function() {
-                const message = aiInput.value.trim();
-                if (message) {
-                    sendMessageToAI(message);
-                    aiInput.value = '';
-                }
-            });
-            
-            // إرسال بالضغط على Enter
-            aiInput.addEventListener('keypress', function(e) {
-                if (e.key === 'Enter') {
-                    const message = aiInput.value.trim();
-                    if (message) {
-                        sendMessageToAI(message);
-                        aiInput.value = '';
-                    }
-                }
-            });
-            
-            async function startAiRecording() {
-                if (!('webkitSpeechRecognition' in window)) {
-                    showToast('⚠️ المتصفح لا يدعم التعرف على الصوت', 'error');
-                    return;
-                }
-                
-                // إذا لم نكن قد حصلنا على الإذن بعد
-                if (!aiPermissionGranted && !aiRecognition) {
-                    // إنشاء كائن التعرف على الصوت
-                    aiRecognition = new webkitSpeechRecognition();
-                    aiRecognition.continuous = false;
-                    aiRecognition.interimResults = false;
-                    aiRecognition.lang = 'ar-SA';
-                    
-                    // معالجة الأحداث
-                    aiRecognition.onstart = function() {
-                        isAiRecording = true;
-                        startAiBtn.disabled = true;
-                        stopAiBtn.disabled = false;
-                        aiStatusText.textContent = '🎙️ جاري الاستماع... تحدث الآن';
-                        aiStatusIndicator.className = 'pulse';
-                        addAiMessage('user', '...جاري التسجيل');
-                    };
-                    
-                    aiRecognition.onresult = async function(event) {
-                        const transcript = event.results[0][0].transcript;
-                        addAiMessage('user', transcript);
-                        showToast('✈️ جاري إرسال الرسالة...', 'info');
-                        
-                        try {
-                            const aiResponse = await getAIResponse(transcript);
-                            addAiMessage('assistant', aiResponse);
-                            
-                            // قراءة الرد تلقائياً إذا كان الصوت مفعلاً
-                            if (voiceEnabled) {
-                                responsiveVoice.speak(aiResponse, "Arabic Male", {
-                                    rate: 0.8,
-                                    pitch: 0.9,
-                                    onstart: () => {
-                                        aiStatusText.textContent = '🔊 جاري قراءة الرد...';
-                                    },
-                                    onend: () => {
-                                        aiStatusText.textContent = '🟢 جاهز للاستخدام';
-                                        // إعادة فتح المايكروفون تلقائياً بعد الانتهاء من القراءة
-                                        setTimeout(() => {
-                                            if (!isAiRecording) {
-                                                startAiRecording();
-                                            }
-                                        }, 1000);
-                                    }
-                                });
-                            } else {
-                                // إذا كان الصوت معطلاً، نعيد فتح المايكروفون مباشرةً
-                                setTimeout(() => {
-                                    if (!isAiRecording) {
-                                        startAiRecording();
-                                    }
-                                }, 500);
-                            }
-                        } catch (error) {
-                            console.error('AI Error:', error);
-                            addAiMessage('assistant', '⚠️ حدث خطأ: ' + error.message);
-                            showToast('❌ فشل في الاتصال', 'error');
-                            aiStatusText.textContent = '❌ خطأ في الاتصال';
-                        }
-                    };
-                    
-                    aiRecognition.onerror = function(event) {
-                        console.error('AI Recognition error:', event.error);
-                        if (event.error === 'not-allowed' || event.error === 'permission-denied') {
-                            aiPermissionDenied = true;
-                            showToast('❌ تم رفض إذن الميكروفون. يرجى النقر على زر "التحدث إلى المساعد" يدوياً.', 'error');
-                        } else {
-                            showToast('❌ حدث خطأ: ' + event.error, 'error');
-                        }
-                        stopAiRecording();
-                        aiStatusText.textContent = '❌ خطأ في التسجيل';
-                    };
-                    
-                    aiRecognition.onend = function() {
-                        stopAiRecording();
-                    };
-                }
-                
-                // بدء التسجيل
-                if (aiRecognition) {
-                    try {
-                        aiRecognition.start();
-                        aiPermissionGranted = true;
-                    } catch (error) {
-                        console.error('Error starting recognition:', error);
-                        showToast('❌ حدث خطأ في بدء التسجيل', 'error');
-                    }
-                }
-            }
-            
-            function stopAiRecording() {
-                if (aiRecognition) {
-                    aiRecognition.stop();
-                }
-                isAiRecording = false;
-                startAiBtn.disabled = false;
-                stopAiBtn.disabled = true;
-                aiStatusText.textContent = '🟢 جاهز للاستخدام';
-                aiStatusIndicator.className = '';
-            }
-            
-            async function getAIResponse(prompt) {
-                aiStatusText.textContent = '🧠 جاري معالجة الطلب...';
-                aiStatusIndicator.className = 'pulse';
-                
-                // إضافة رسالة المستخدم إلى تاريخ المحادثة
-                conversationHistory.push({
-                    role: "user",
-                    content: prompt
-                });
-                
-                try {
-                    // استخدام المفتاح الجديد
-                    const API_KEY = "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";
-                    const apiUrl = "https://openrouter.ai/api/v1/chat/completions";
-                    
-                    const response = await fetchWithFallback(apiUrl, {
-                        method: "POST",
-                        headers: {
-                            "Content-Type": "application/json",
-                            "Authorization": `Bearer ${API_KEY}`
-                        },
-                        body: JSON.stringify({
-                            model: "openai/gpt-4o",
-                            messages: conversationHistory,
-                            max_tokens: 600,
-                            temperature: 0.7
-                        })
-                    });
-                    
-                    if (!response.ok) {
-                        const errorData = await response.json();
-                        throw new Error(errorData.error?.message || `خطأ في API: ${response.status}`);
-                    }
-                    
-                    const data = await response.json();
-                    
-                    if (data.choices && data.choices[0]) {
-                        const aiResponse = data.choices[0].message.content;
-                        
-                        // إضافة رد المساعد إلى تاريخ المحادثة
-                        conversationHistory.push({
-                            role: "assistant",
-                            content: aiResponse
-                        });
-                        
-                        return aiResponse;
-                    } else {
-                        throw new Error('لا توجد إجابة من الذكاء الاصطناعي');
-                    }
-                } catch (error) {
-                    console.error('Error calling AI:', error);
-                    return "⚠️ حدث خطأ في الاتصال بالذكاء الاصطناعي. يرجى المحاولة مرة أخرى.";
-                } finally {
-                    aiStatusIndicator.className = '';
-                }
-            }
-            
-            function addAiMessage(role, text) {
-                const messageDiv = document.createElement('div');
-                messageDiv.classList.add('ai-message');
-                messageDiv.classList.add(role === 'user' ? 'user-message' : 'assistant-message');
-                
-                const header = document.createElement('div');
-                header.classList.add('ai-message-header');
-                header.innerHTML = role === 'user' ? '<i class="fas fa-user"></i> أنت' : '<i class="fas fa-robot"></i> المساعد الذكي';
-                
-                const content = document.createElement('div');
-                content.textContent = text;
-                
-                messageDiv.appendChild(header);
-                messageDiv.appendChild(content);
-                aiChatContainer.appendChild(messageDiv);
-                
-                // التمرير لأسفل لعرض أحدث رسالة
-                aiChatContainer.scrollTop = aiChatContainer.scrollHeight;
-            }
-            
-            function clearAiChat() {
-                aiChatContainer.innerHTML = '';
-                conversationHistory = [
-                    {
-                        role: "system",
-                        content: "أنت مساعد ذكي يتحدث العربية. أجب بطريقة واضحة ومفيدة ومنظمة. استخدم لغة عربية فصحى بسيطة."
-                    }
-                ];
-                
-                // إضافة الرسالة الترحيبية مرة أخرى
-                addAiMessage('assistant', 'مرحباً! أنا مساعدك الذكي المتكامل. لقد تم تفعيل الميكروفون تلقائياً عند دخولك لهذا القسم. يمكنك التحدث معي الآن مباشرةً! سأجيبك بالصوت تلقائياً!');
-                
-                showToast('🗑️ تم مسح محادثة الذكاء الاصطناعي', 'info');
-            }
-            
-            async function sendMessageToAI(message) {
-                addAiMessage('user', message);
-                showToast('✈️ جاري إرسال الرسالة...', 'info');
-                
-                try {
-                    const aiResponse = await getAIResponse(message);
-                    addAiMessage('assistant', aiResponse);
-                    
-                    // قراءة الرد تلقائياً إذا كان الصوت مفعلاً
-                    if (voiceEnabled) {
-                        responsiveVoice.speak(aiResponse, "Arabic Male", {
-                            rate: 0.8,
-                            pitch: 0.9,
-                            onstart: () => {
-                                aiStatusText.textContent = '🔊 جاري قراءة الرد...';
-                            },
-                            onend: () => {
-                                aiStatusText.textContent = '🟢 جاهز للاستخدام';
-                                // إعادة فتح المايكروفون تلقائياً بعد الانتهاء من القراءة
-                                setTimeout(() => {
-                                    if (!isAiRecording) {
-                                        startAiRecording();
-                                    }
-                                }, 1000);
-                            }
-                        });
-                    } else {
-                        // إذا كان الصوت معطلاً، نعيد فتح المايكروفون مباشرةً
-                        setTimeout(() => {
-                            if (!isAiRecording) {
-                                startAiRecording();
-                            }
-                        }, 500);
-                    }
-                } catch (error) {
-                    console.error('AI Error:', error);
-                    addAiMessage('assistant', '⚠️ حدث خطأ: ' + error.message);
-                    showToast('❌ فشل في الاتصال', 'error');
-                    aiStatusText.textContent = '❌ خطأ في الاتصال';
-                }
-            }
-            
-            // وظيفة عامة لعرض الإشعارات
-            function showToast(message, type) {
-                toastMessage.textContent = message;
-                toast.style.display = 'block';
-                setTimeout(() => {
-                    toast.style.display = 'none';
-                }, 3000);
-            }
-            
-            // وظيفة النسخ إلى الحافظة
-            function copyToClipboard(text, silent = false) {
-                navigator.clipboard.writeText(text).then(() => {
-                    if (!silent) {
-                        showToast('✅ تم النسخ إلى الحافظة!', 'success');
-                    }
-                }).catch(err => {
-                    if (!silent) {
-                        console.error('Failed to copy:', err);
-                        showToast('❌ فشل في النسخ', 'error');
-                    }
-                });
-            }
-            
-            // ---------- قسم المساعد البصري الجديد ----------
-            // اختيار صورة
-            chooseImageBtn.addEventListener('click', function() {
-                imageInput.click();
-            });
-            
-            imageInput.addEventListener('change', function(e) {
-                if (e.target.files && e.target.files[0]) {
-                    const file = e.target.files[0];
-                    const reader = new FileReader();
-                    
-                    reader.onload = function(event) {
-                        // عرض معاينة الصورة
-                        imagePreview.innerHTML = '';
-                        const img = document.createElement('img');
-                        img.src = event.target.result;
-                        imagePreview.appendChild(img);
-                        
-                        // تخزين الصورة الحالية
-                        currentImage = event.target.result;
-                        
-                        // تفعيل زر قراءة الوصف
-                        readDescriptionBtn.disabled = true;
-                        
-                        // مسح أي وصف سابق
-                        visionDescriptionText.textContent = 'جاري تحليل الصورة تلقائياً...';
-                        
-                        // تحليل الصورة تلقائياً
-                        setTimeout(() => {
-                            analyzeImage();
-                        }, 500);
-                    }
-                    
-                    reader.readAsDataURL(file);
-                }
-            });
-            
-            // تحليل الصورة (يتم استدعاؤها تلقائياً بعد تحميل الصورة)
-            async function analyzeImage() {
-                if (!currentImage) {
-                    showToast('⚠️ لم يتم تحميل أي صورة', 'warning');
-                    return;
-                }
-                
-                try {
-                    // عرض مؤشر التحميل
-                    visionSpinner.style.display = 'block';
-                    visionDescriptionText.textContent = 'جاري تحليل الصورة...';
-                    
-                    // إرسال الصورة إلى API
-                    // استخدام المفتاح الجديد
-                    const API_KEY = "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";
-                    const apiUrl = "https://openrouter.ai/api/v1/chat/completions";
-                    
-                    const response = await fetchWithFallback(apiUrl, {
-                        method: "POST",
-                        headers: {
-                            "Content-Type": "application/json",
-                            "Authorization": `Bearer ${API_KEY}`
-                        },
-                        body: JSON.stringify({
-                            model: "openai/gpt-4o",
-                            messages: [
-                                {
-                                    role: "system",
-                                    content: "أنت مساعد بصري يساعد ذوي الاحتياجات الخاصة. قم بوصف الصورة بدقة وبطريقة مفيدة ومفصلة. ركز على العناصر المهمة في الصورة وقدم وصفاً شاملاً."
-                                },
-                                {
-                                    role: "user",
-                                    content: [
-                                        {
-                                            type: "text",
-                                            text: "ما الذي تراه في هذه الصورة؟ قدم وصفاً مفصلاً باللغة العربية."
-                                        },
-                                        {
-                                            type: "image_url",
-                                            image_url: {
-                                                url: currentImage
-                                            }
-                                        }
-                                    ]
-                                }
-                            ],
-                            max_tokens: 1000
-                        })
-                    });
-                    
-                    if (!response.ok) {
-                        const errorData = await response.json();
-                        throw new Error(errorData.error?.message || `خطأ في API: ${response.status}`);
-                    }
-                    
-                    const data = await response.json();
-                    
-                    if (data.choices && data.choices[0]) {
-                        const description = data.choices[0].message.content;
-                        visionDescriptionText.textContent = description;
-                        readDescriptionBtn.disabled = false;
-                        showToast('✅ تم تحليل الصورة بنجاح', 'success');
-                        
-                        // قراءة الوصف تلقائياً إذا كانت الميزة مفعلة
-                        if (autoReadEnabled) {
-                            responsiveVoice.speak(description, "Arabic Male", {
-                                rate: 0.8,
-                                pitch: 0.9
-                            });
-                            showToast('🔊 جاري قراءة وصف الصورة تلقائياً', 'info');
-                        }
-                    } else {
-                        throw new Error('لا توجد إجابة من الذكاء الاصطناعي');
-                    }
-                } catch (error) {
-                    console.error('Vision AI Error:', error);
-                    visionDescriptionText.textContent = '❌ حدث خطأ في تحليل الصورة: ' + error.message;
-                    showToast('❌ فشل في تحليل الصورة', 'error');
-                } finally {
-                    visionSpinner.style.display = 'none';
-                }
-            }
-            
-            // قراءة وصف الصورة
-            readDescriptionBtn.addEventListener('click', function() {
-                const description = visionDescriptionText.textContent;
-                if (description && description !== 'سيظهر وصف الصورة هنا بعد التحليل...') {
-                    responsiveVoice.speak(description, "Arabic Male", {
-                        rate: 0.8,
-                        pitch: 0.9
-                    });
-                    showToast('🔊 جاري قراءة وصف الصورة', 'info');
-                } else {
-                    showToast('⚠️ لا يوجد وصف للقراءة', 'warning');
-                }
-            });
+        }
+
+        createMagicParticles();
+
+        // ==================== Initialization ====================
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('✅ Gemini API Initialized Successfully!');
+            console.log('🔑 API Key:', GEMINI_API_KEY.substring(0, 20) + '...');
+            console.log('📦 Project:', GEMINI_PROJECT_ID);
         });
     </script>
 </body>
